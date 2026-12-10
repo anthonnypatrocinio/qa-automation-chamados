@@ -5,9 +5,9 @@ Cada item é marcado aqui quando termina. Um PR por marco; os commits citam o it
 
 ## Marco B: testes automatizados
 
-- [ ] **B1** Estrutura do repositório
-- [ ] **B2** Coleção Postman com 5 requisições (`/health`, criar, listar, detalhe, entrada inválida)
-- [ ] **B3** Rodar a coleção com newman e gerar relatório JUnit XML
+- [x] **B1** Estrutura do repositório
+- [x] **B2** Coleção Postman com 5 requisições (`/health`, criar, listar, detalhe, entrada inválida)
+- [x] **B3** Rodar a coleção com newman e gerar relatório JUnit XML
 - [ ] **B4** Teste de tela com Selenium e pytest (headless) — *se couber no prazo*
 - [ ] **B5** Pipeline de testes no GitHub Actions
 - [ ] **B6** Análise de falhas com LLM — *Marco E*

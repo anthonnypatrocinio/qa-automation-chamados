@@ -1,0 +1,205 @@
+{
+  "info": {
+    "_postman_id": "35696a38-ce02-4c67-aacc-8a89a0c58c53",
+    "name": "Ticket System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60824557",
+    "_collection_link": "https://go.postman.co/collection/60824557-35696a38-ce02-4c67-aacc-8a89a0c58c53?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "GET /health",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"O código de status é 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"O status é ok\", function () {",
+              "    pm.expect(pm.response.json().status).to.eql(\"ok\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST /novoticket",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"O código de status é 201 (Criado)\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"assunto\": \"Erro ao gerar relatório financeiro\",\r\n  \"mensagem\": \"Ao clicar em exportar PDF, a tela retorna erro 500.\",\r\n  \"tipo_problema\": \"Bug / Erro de Sistema\",\r\n  \"nivel_urgencia\": \"Alta\",\r\n  \"setor\": \"Financeiro\",\r\n  \"usuario\": 1\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/novoticket",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "novoticket"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST /novoticket (entrada inválida)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"O código de status é 500 (Erro do Servidor)\", function () {",
+              "    pm.response.to.have.status(500);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"assunt0\": \"Erro ao gerar relatório financeiro\",\r\n  \"mensagem\": \"Ao clicar em exportar PDF, a tela retorna erro 500.\",\r\n  \"tipo_problema\": \"Bug / Erro de Sistema\",\r\n  \"nivel_urgencia\": \"Alta\",\r\n  \"setor\": \"Financeiro\",\r\n  \"usuario\": 1\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/novoticket",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "novoticket"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET /tickets",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"O código de status é 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"A resposta é uma lista (array)\", function () {",
+              "    pm.expect(pm.response.json()).to.be.an(\"array\");",
+              "});",
+              "",
+              "pm.test(\"A resposta possui pelo menos um ticket\", function () {",
+              "    pm.expect(pm.response.json().length).to.be.at.least(1);",
+              "});",
+              "",
+              "pm.environment.set(\"ticketId\", pm.response.json()[0].id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/tickets",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "tickets"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET /ticket/:id",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"O código de status é 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"A quantidade de mensagens do ticket é 1\", function () {",
+              "    pm.expect(pm.response.json().mensagens).to.have.length(1);",
+              "});",
+              "",
+              "pm.test(\"A resposta possui os campos obrigatórios\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('id');",
+              "    pm.expect(jsonData).to.have.property('assunto');",
+              "    pm.expect(jsonData).to.have.property('status');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/ticket/{{ticketId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "ticket",
+            "{{ticketId}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

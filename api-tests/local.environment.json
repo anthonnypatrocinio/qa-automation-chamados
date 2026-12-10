@@ -1,0 +1,16 @@
+{
+	"id": "246acccf-9c15-4d8f-bccb-63f73ec7d695",
+	"name": "Local",
+	"values": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3000",
+			"type": "default",
+			"enabled": true
+		}
+	],
+	"color": null,
+	"_postman_variable_scope": "environment",
+	"_postman_exported_at": "2026-12-10T21:22:35.311Z",
+	"_postman_exported_using": "Postman/12.40.3"
+}
