@@ -1,0 +1,53 @@
+name: API tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  newman:
+    runs-on: ubuntu-latest
+    steps:
+      # 1) Traz ESTE repositório (a coleção do Postman).
+      - uses: actions/checkout@v4
+
+      # 2) Traz o sistema que será testado, numa subpasta.
+      - uses: actions/checkout@v4
+        with:
+          repository: anthonnypatrocinio/ticket-system
+          path: ticket-system
+
+      # 3) O .env não está no Git; criamos um a partir do exemplo.
+      - name: Criar .env de teste
+        run: cp ticket-system/.env.example ticket-system/.env
+
+      # 4) Sobe banco e API (o compose espera o banco ficar saudável).
+      - name: Subir o ticket-system
+        run: docker compose -f ticket-system/docker-compose.yml up -d --build
+
+      # 5) A API pode demorar alguns segundos: tentamos até 30 vezes.
+      - name: Esperar a API responder
+        run: |
+          for i in $(seq 1 30); do
+            curl -fs http://localhost:3000/health && exit 0
+            sleep 2
+          done
+          echo "API não respondeu a tempo"
+          docker compose -f ticket-system/docker-compose.yml logs
+          exit 1
+
+      # 6) Roda a coleção e grava o relatório JUnit em results/.
+      - name: Rodar newman
+        run: >
+          npx --yes newman run api-tests/collection.json
+          -e api-tests/local.environment.json
+          -r cli,junit
+          --reporter-junit-export results/newman.xml
+
+      # 7) Guarda o relatório para download.
+      - uses: actions/upload-artifact@v4
+        if: always()   
+        with:
+          name: relatorio-newman
+          path: results/
