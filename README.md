@@ -37,7 +37,7 @@ qa-automation-chamados/
 
 Problemas reais encontrados pelos testes no `ticket-system`:
 
-POST /novoticket com corpo vazio devolve 500; o esperado seria 400 com mensagem de validação.
+POST /novoticket sem o campo assunto devolve 500; o esperado seria 400 com mensagem de validação.
 
 Os testes dependem do estado do banco. O teste "pelo menos um ticket" só passa porque a requisição anterior cria um. O teste "1 mensagem" assume que o ticket mais novo tinha apenas uma mensagem. Isso funciona no CI com banco limpo, mas é frágil se duas execuções rodarem juntas.
 
